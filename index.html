@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Master</title>
+    <style>
+        body{
+            margin: 0px;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #4e73df;
+           font-family: Arial, sans-serif;
+        }
+
+        .container{
+            background-color: white;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        h1{
+            margin-bottom: 20px;
+        }
+
+        button{
+            padding: 12px 25px;
+            font-size: 18px;
+            border: none;
+            border-radius: 8px;
+            background: #4e73df;
+            color: white;
+        }
+
+        button:hover{
+            background: #2e59d9;
+        }
+    </style>
+</head>
+<body>
+   <div class="container">
+    <h1>Quiz Master</h1>
+    <p>Test You Knowledge!</p>
+    <button onclick="startQuiz()">Start Quiz</button>
+   </div>
+   <script>
+    function startQuiz(){
+        window.location.href = "quiz.html";
+    }
+   </script>
+</body>
+</html>

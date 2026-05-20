@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>results</title>
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+             background: #4e73df;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0px;
+        }
+
+        .result-box{
+            background:white;
+            padding: 40px;
+            text-align: center;
+            border-radius: 15px;
+        }
+        .score{
+            font-size: 40px;
+            color: #667eea;
+            margin: 20px;
+        }
+        button{
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            background: #667eea;
+            color: white;
+            cursor: pointer
+        }
+
+        button:hover{
+            background: #764ba2;
+        }
+    </style>
+</head>
+<body>
+    <div class="result-box">
+    <h1>🎉 Quiz Completed!</h1>
+    <div class="score" id="finalScore"></div>
+    <div id="message"></div>  
+    <button onclick="restart()">restart</button>
+    </div>
+
+    <script>
+        let score = localStorage.getItem("quizScore");
+        let total = 5;
+
+        document.getElementById("finalScore").innerText = score + "/" + total;
+function checkAnswer(selectedIndex) {
+   if (selectedIndex === questions[currentQuestion].correct) {
+       score++;
+   }
+
+   currentQuestion++;
+
+   if (currentQuestion < questions.length) {
+       loadQuestion();
+   } else {
+       localStorage.setItem("quizScore", score);
+       window.location.href = "results.html";
+   }
+}
+        let msg = "";
+
+        if(score == total){
+            msg = "🔥 Excellent!";
+        }
+        else if(score >= 3){
+            msg = "👏 Good Job!";
+        }
+        else{
+        msg = "💪 Keep Practicing!";
+        }
+
+        document.getElementById("message").innerText = msg;
+
+        function restart(){
+            localStorage.removeItem("quizScore");
+            window.location.href = "index.html";
+        }
+
+    </script>
+</body>
+</html>
